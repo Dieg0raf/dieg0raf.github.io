@@ -11,7 +11,7 @@ export const work: Row[] = [
     name: "RetailReady (YC W24)",
     href: "#",
     right: "2025–now",
-    note: "Full Stack Engineer. Building our inbound plan engine, which books inventory into Amazon, Walmart and TikTok fulfillment centers.",
+    note: "Full Stack Engineer. Work across our supply chain platform for brands shipping to retailers, from fulfillment to retailer EDI integrations.",
   },
   {
     name: "Trinchero Family Estates",
@@ -36,15 +36,15 @@ export const education: Row[] = [
 export const PROJECTS_SHOWN = 5;
 
 export const projects: Row[] = [
-  { name: "ASN Validator", href: "https://github.com/Dieg0raf/asn-validator", right: "FastAPI, React", note: "Checks advance ship notices against Dick's Sporting Goods' supply chain rules." },
   { name: "Distributed File System", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/tree/main/projects/project_4/gunrock_web", right: "C++", note: "File server with its own Unix-style file system that survives crashes." },
   { name: "CaMooRa", href: "https://camoora.io", right: "Next.js, tRPC", note: "Books photographers for UC Davis students and campus events." },
+  { name: "Custom Web Server", href: "https://github.com/Dieg0raf/web_server", right: "C++" },
   { name: "Gravity Forms Social Action", href: "https://github.com/Dieg0raf/Custom-Action-Plugin", right: "PHP" },
   { name: "ContractorHub", href: "https://github.com/Dieg0raf/painting-saas", right: "Next.js, Flask" },
+  { name: "ASN Validator", href: "https://github.com/Dieg0raf/asn-validator", right: "FastAPI, React", note: "Checks advance ship notices against Dick's Sporting Goods' supply chain rules." },
   { name: "Post Processing Pipeline", href: "https://github.com/Dieg0raf/Social-Media-Post-Processing-Pipeline", right: "Java, Spring" },
   { name: "Redis Persistence Framework", href: "https://github.com/Dieg0raf/Redis-Persistence-Framework", right: "Java" },
   { name: "L-Store Database", href: "https://github.com/Dieg0raf/LStore_Database", right: "Python" },
-  { name: "Custom Web Server", href: "https://github.com/Dieg0raf/web_server", right: "C++" },
   { name: "Wish Shell", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/blob/main/projects/project_2/wish.cpp", right: "C++" },
   { name: "Unix Utilities", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/tree/main/projects/project_1", right: "C++" },
   { name: "TCP Congestion Control", href: "https://github.com/Dieg0raf/TCP-Congestion-Control-Implementation", right: "Python" },

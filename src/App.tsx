@@ -51,7 +51,7 @@ export default function App() {
     <main>
       <h1>Diego Rafael</h1>
       <p>
-        4th engineer at <a href="#">RetailReady</a> (YC W24), building supply chain software for brands that ship to big retailers. San Francisco.
+        Full Stack Engineer at <a href="#">RetailReady</a> (YC W24), where I was the 4th engineer. I build supply chain compliance software for brands that ship to big retailers. San Francisco.
       </p>
       <nav>
         {sections.map((s, i) => (
