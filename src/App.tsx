@@ -1,8 +1,12 @@
 import type { ReactNode } from "react";
-import { experience, education, projects, elsewhere, PROJECTS_SHOWN, type Project } from "./data";
+import { experience, education, projects, elsewhere, PROJECTS_SHOWN, RETAILREADY_URL, YC_URL, type Project } from "./data";
 
 function YC() {
-  return <span className="yc">YC W24</span>;
+  return (
+    <a className="yc" href={YC_URL}>
+      YC W24
+    </a>
+  );
 }
 
 function Item({ left, children }: { left: string; children: ReactNode }) {
@@ -43,7 +47,7 @@ export default function App() {
         <h1>Diego Rafael</h1>
         <p className="title">Full Stack Engineer</p>
         <p className="intro">
-          Currently at <a href="#">RetailReady</a> <YC />, where I was the 4th engineer. I build supply chain compliance
+          Currently at <a href={RETAILREADY_URL}>RetailReady</a> <YC />, where I was the 4th engineer. I build supply chain compliance
           software for brands that ship to big retailers. San Francisco.
         </p>
       </header>

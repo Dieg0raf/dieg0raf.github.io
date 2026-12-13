@@ -23,10 +23,13 @@ export type Project = {
 
 export type Link = { name: string; href: string };
 
+export const RETAILREADY_URL = "https://www.retailreadyai.com/";
+export const YC_URL = "https://www.ycombinator.com/companies/retailready";
+
 export const experience: Job[] = [
   {
     company: "RetailReady",
-    href: "#",
+    href: "https://www.retailreadyai.com/",
     yc: true,
     role: "Full Stack Engineer",
     years: "2025–now",
@@ -34,14 +37,14 @@ export const experience: Job[] = [
   },
   {
     company: "Trinchero Family Estates",
-    href: "#",
+    href: "https://www.tfewines.com/",
     role: "Full Stack Engineer",
     years: "2024–2025",
     note: "Built and ran 60+ winery websites on AWS, including stores serving 330k+ users.",
   },
   {
     company: "ASUCD Pantry",
-    href: "#",
+    href: "https://thepantry.ucdavis.edu/",
     role: "Full Stack Engineer",
     years: "2023–2024",
     note: "Built a React/Django ordering platform used by 1,600+ students.",
@@ -49,8 +52,8 @@ export const experience: Job[] = [
 ];
 
 export const education: School[] = [
-  { name: "UC Davis", href: "#", degree: "B.S. Computer Science", years: "2023–2025" },
-  { name: "Diablo Valley College", href: "#", degree: "A.S. Computer Science", years: "2021–2023" },
+  { name: "UC Davis", href: "https://www.ucdavis.edu/", degree: "B.S. Computer Science", years: "2023–2025" },
+  { name: "Diablo Valley College", href: "https://www.dvc.edu/", degree: "A.S. Computer Science", years: "2021–2023" },
 ];
 
 // The first PROJECTS_SHOWN are visible; the rest sit behind "[ show N more ]".
@@ -58,7 +61,7 @@ export const PROJECTS_SHOWN = 3;
 
 export const projects: Project[] = [
   { name: "Distributed File System", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/tree/main/projects/project_4/gunrock_web", tech: "C++", note: "File server with its own Unix-style file system that survives crashes." },
-  { name: "CaMooRa", href: "https://camoora.io", tech: "Next.js, tRPC", note: "Books photographers for UC Davis students and campus events." },
+  { name: "CaMooRa", href: "https://github.com/winzamark123/caMOOra", tech: "Next.js, tRPC", note: "Books photographers for UC Davis students and campus events." },
   { name: "Custom Web Server", href: "https://github.com/Dieg0raf/web_server", tech: "C++" },
   { name: "Gravity Forms Social Action", href: "https://github.com/Dieg0raf/Custom-Action-Plugin", tech: "PHP" },
   { name: "ContractorHub", href: "https://github.com/Dieg0raf/painting-saas", tech: "Next.js, Flask" },
@@ -69,7 +72,7 @@ export const projects: Project[] = [
   { name: "Wish Shell", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/blob/main/projects/project_2/wish.cpp", tech: "C++" },
   { name: "Unix Utilities", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/tree/main/projects/project_1", tech: "C++" },
   { name: "TCP Congestion Control", href: "https://github.com/Dieg0raf/TCP-Congestion-Control-Implementation", tech: "Python" },
-  { name: "Rivas Pro Painting", href: "https://rivas-pro-painting.com", tech: "Next.js, Django" },
+  { name: "Rivas Pro Painting", href: "https://github.com/Dieg0raf/RivasProPainting-v2", tech: "Next.js, Django" },
   { name: "Calorie Tracker", href: "https://github.com/Dieg0raf/Calorie-Tracker", tech: "Django" },
   { name: "Cache Simulator", href: "https://github.com/Dieg0raf/Cache-Implementation", tech: "Logisim" },
 ];
