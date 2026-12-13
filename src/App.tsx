@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import Stars from "./Stars";
+import Edi from "./Edi";
 import { experience, education, projects, elsewhere, PROJECTS_SHOWN, RETAILREADY_URL, YC_URL, type Project } from "./data";
 
 function YC() {
@@ -43,62 +44,89 @@ function ProjectItem({ p, n }: { p: Project; n: number }) {
 export default function App() {
   const [showAll, setShowAll] = useState(false);
   const hidden = projects.length - PROJECTS_SHOWN;
+  // "[ view as EDI ]" swaps the page for an X12 856 ship notice. #edi in the URL opens it directly.
+  const [edi, setEdi] = useState(() => window.location.hash === "#edi");
+  const toggleEdi = () => {
+    const next = !edi;
+    setEdi(next);
+    history.replaceState(null, "", next ? "#edi" : window.location.pathname);
+  };
   return (
     <main>
       <Stars />
-      <header>
-        <h1>Diego Rafael</h1>
-        <p className="title">Full Stack Engineer <span className="where"><span className="sep">· </span>San Francisco, East Bay native</span></p>
-        <p className="intro">
-          Early engineer (#4) at <a href={RETAILREADY_URL}>RetailReady</a> <YC />. I build supply chain compliance
-          software for brands that ship to big retailers.
-        </p>
-      </header>
-
-      <Section title="Experience">
-        {experience.map((j) => (
-          <Item key={j.company} left={j.years}>
-            <p className="name">
-              <a href={j.href}>{j.company}</a>
-              {j.yc && <> <YC /></>}
+      <button className="edi-toggle" onClick={toggleEdi} aria-pressed={edi}>
+        {edi ? "[ view as human ]" : "[ view as EDI ]"}
+      </button>
+      {edi ? (
+        <Edi />
+      ) : (
+        <>
+          <header>
+            <h1>Diego Rafael</h1>
+            <p className="title">Full Stack Engineer <span className="where"><span className="sep">· </span>San Francisco, East Bay native</span></p>
+            <p className="intro">
+              Early engineer (#4) at <a href={RETAILREADY_URL}>RetailReady</a> <YC />. I build supply chain compliance
+              software for brands that ship to big retailers.
             </p>
-            <p className="role">{j.role}</p>
-            <p className="note">{j.note}</p>
-          </Item>
-        ))}
-      </Section>
+          </header>
 
-      <Section title="Education">
-        {education.map((s) => (
-          <Item key={s.name} left={s.years}>
-            <p className="name">
-              <a href={s.href}>{s.name}</a>
-            </p>
-            <p className="role">{s.degree}</p>
-          </Item>
-        ))}
-      </Section>
+          <Section title="Experience">
+            {experience.map((j) => (
+              <Item key={j.company} left={j.years}>
+                <p className="name">
+                  <a href={j.href}>{j.company}</a>
+                  {j.yc && <> <YC /></>}
+                </p>
+                <p className="role">{j.role}</p>
+                <p className="note">{j.note}</p>
+              </Item>
+            ))}
+          </Section>
 
-      <Section title="Projects">
-        {(showAll ? projects : projects.slice(0, PROJECTS_SHOWN)).map((p, i) => (
-          <ProjectItem key={p.name} p={p} n={i + 1} />
-        ))}
-        {hidden > 0 && (
-          <button className="more" onClick={() => setShowAll(!showAll)} aria-expanded={showAll}>
-            {showAll ? "[ – ] show less" : `[ + ] show ${hidden} more`}
-          </button>
-        )}
-      </Section>
+          <Section title="Education">
+            {education.map((s) => (
+              <Item key={s.name} left={s.years}>
+                <p className="name">
+                  <a href={s.href}>{s.name}</a>
+                </p>
+                <p className="role">{s.degree}</p>
+              </Item>
+            ))}
+          </Section>
 
-      <Section title="Elsewhere">
-        <div className="links">
-          {elsewhere.map((l) => (
-            <a key={l.name} href={l.href}>
-              {l.name}
-            </a>
-          ))}
+          <Section title="Projects">
+            {(showAll ? projects : projects.slice(0, PROJECTS_SHOWN)).map((p, i) => (
+              <ProjectItem key={p.name} p={p} n={i + 1} />
+            ))}
+            {hidden > 0 && (
+              <button className="more" onClick={() => setShowAll(!showAll)} aria-expanded={showAll}>
+                {showAll ? "[ – ] show less" : `[ + ] show ${hidden} more`}
+              </button>
+            )}
+          </Section>
+
+          <Section title="Elsewhere">
+            <div className="links">
+              {elsewhere.map((l) => (
+                <a key={l.name} href={l.href}>
+                  {l.name}
+                </a>
+              ))}
+            </div>
+          </Section>
+        </>
+      )}
+
+      <footer className="ship" aria-label="Shipped from the East Bay to San Francisco">
+        <p className="ship-label">SHIP FROM → SHIP TO</p>
+        <div className="route" aria-hidden="true">
+          <span>East Bay</span>
+          <span className="track">
+            <span className="pkg" />
+          </span>
+          <span>SF</span>
         </div>
-      </Section>
+      </footer>
     </main>
   );
 }
