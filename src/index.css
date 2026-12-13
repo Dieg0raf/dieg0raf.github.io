@@ -6,15 +6,12 @@
   body { background: #fafaf9; color: #3a3a38; font: 13px/1.7 "IBM Plex Mono", ui-monospace, monospace; }
   a { color: #111; text-decoration: underline; text-decoration-color: #b5b5b0; text-underline-offset: 3px; }
   a:hover { text-decoration-color: #111; }
-  main { max-width: 680px; margin: 0 auto; padding: 96px 24px 112px; }
+  main { position: relative; max-width: 680px; margin: 0 auto; padding: 96px 24px 112px; }
   h1 { font-size: 22px; font-weight: 500; color: #111; letter-spacing: -0.01em; line-height: 1.2; }
   h2 { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #92928c; padding-bottom: 10px; border-bottom: 1px solid #ebebe7; margin-bottom: 20px; }
   section { margin-top: 56px; }
-  summary { list-style: none; cursor: pointer; color: #92928c; margin-top: 24px; padding-left: 116px; }
-  summary:hover { color: #3a3a38; }
-  summary::-webkit-details-marker { display: none; }
-  details[open] > summary { display: none; }
-  details > .item:first-of-type { margin-top: 24px; }
+  .more { font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: #92928c; margin-top: 24px; margin-left: 116px; }
+  .more:hover { color: #3a3a38; }
 }
 
 .title { margin-top: 6px; color: #111; }
@@ -33,11 +30,13 @@
 .tech { color: #92928c; margin-left: 8px; font-size: 12px; font-weight: 400; }
 .links { display: flex; flex-wrap: wrap; gap: 28px; }
 
+.stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
 @media (max-width: 560px) {
   .where { display: block; }
   .where .sep { display: none; }
   main { padding: 56px 18px 72px; }
   .item { grid-template-columns: 1fr; gap: 2px; }
   .left { font-size: 12px; }
-  summary { padding-left: 0; }
+  .more { margin-left: 0; }
 }

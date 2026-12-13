@@ -54,9 +54,11 @@ export const experience: Job[] = [
 export const education: School[] = [
   { name: "UC Davis", href: "https://www.ucdavis.edu/", degree: "B.S. Computer Science", years: "2023–2025" },
   { name: "Diablo Valley College", href: "https://www.dvc.edu/", degree: "A.S. Computer Science", years: "2021–2023" },
+  { name: "Los Medanos College", href: "https://www.losmedanos.edu/", degree: "IGETC, General Education", years: "2020–2023" },
+  { name: "Antioch High School", href: "https://www.antiochschools.net/o/ahs", degree: "High School Diploma, Media Technology", years: "2016–2020" },
 ];
 
-// The first PROJECTS_SHOWN are visible; the rest sit behind "[ show N more ]".
+// The first PROJECTS_SHOWN are visible; the rest open with "[ + ] show N more".
 export const PROJECTS_SHOWN = 3;
 
 export const projects: Project[] = [
