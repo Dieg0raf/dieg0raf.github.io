@@ -1,69 +1,100 @@
-import { Fragment } from "react";
-import { work, education, projects, elsewhere, PROJECTS_SHOWN, type Row } from "./data";
+import type { ReactNode } from "react";
+import { experience, education, projects, elsewhere, PROJECTS_SHOWN, type Project } from "./data";
 
-function Line({ name, href, suffix, right, note }: Row) {
+function YC() {
+  return <span className="yc">YC W24</span>;
+}
+
+function Item({ left, children }: { left: string; children: ReactNode }) {
   return (
-    <>
-      <div className="row">
-        <span className="l">
-          <a href={href}>{name}</a>
-          {suffix}
-        </span>
-        <span className="dots" />
-        <span className="r">{right}</span>
-      </div>
-      {note && <p className="note">{note}</p>}
-    </>
+    <div className="item">
+      <span className="left">{left}</span>
+      <div>{children}</div>
+    </div>
   );
 }
 
-function Section({ id, title, rows, shown = rows.length }: { id: string; title: string; rows: Row[]; shown?: number }) {
-  const hidden = rows.slice(shown);
+function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section id={id}>
-      <h2>
-        {title} <span className="dim">({rows.length})</span>
-      </h2>
-      {rows.slice(0, shown).map((r) => (
-        <Line key={r.name} {...r} />
-      ))}
-      {hidden.length > 0 && (
-        <details>
-          <summary>[ show {hidden.length} more ]</summary>
-          {hidden.map((r) => (
-            <Line key={r.name} {...r} />
-          ))}
-        </details>
-      )}
+    <section id={title.toLowerCase()}>
+      <h2>{title}</h2>
+      {children}
     </section>
   );
 }
 
-const sections = [
-  { id: "work", title: "Work", rows: work },
-  { id: "education", title: "Education", rows: education },
-  { id: "projects", title: "Projects", rows: projects, shown: PROJECTS_SHOWN },
-  { id: "elsewhere", title: "Elsewhere", rows: elsewhere },
-];
+function ProjectItem({ p, n }: { p: Project; n: number }) {
+  return (
+    <Item left={String(n).padStart(2, "0")}>
+      <p className="name">
+        <a href={p.href}>{p.name}</a>
+        <span className="tech">{p.tech}</span>
+      </p>
+      {p.note && <p className="note">{p.note}</p>}
+    </Item>
+  );
+}
 
 export default function App() {
+  const hidden = projects.slice(PROJECTS_SHOWN);
   return (
     <main>
-      <h1>Diego Rafael</h1>
-      <p>
-        Full Stack Engineer at <a href="#">RetailReady</a> (YC W24), where I was the 4th engineer. I build supply chain compliance software for brands that ship to big retailers. San Francisco.
-      </p>
-      <nav>
-        {sections.map((s, i) => (
-          <Fragment key={s.id}>
-            <a href={`#${s.id}`}>{s.id}</a>
-            {` ${s.rows.length}${i < sections.length - 1 ? " · " : ""}`}
-          </Fragment>
+      <header>
+        <h1>Diego Rafael</h1>
+        <p className="title">Full Stack Engineer</p>
+        <p className="intro">
+          Currently at <a href="#">RetailReady</a> <YC />, where I was the 4th engineer. I build supply chain compliance
+          software for brands that ship to big retailers. San Francisco.
+        </p>
+      </header>
+
+      <Section title="Experience">
+        {experience.map((j) => (
+          <Item key={j.company} left={j.years}>
+            <p className="name">
+              <a href={j.href}>{j.company}</a>
+              {j.yc && <> <YC /></>}
+            </p>
+            <p className="role">{j.role}</p>
+            <p className="note">{j.note}</p>
+          </Item>
         ))}
-      </nav>
-      {sections.map((s) => (
-        <Section key={s.id} {...s} />
-      ))}
+      </Section>
+
+      <Section title="Education">
+        {education.map((s) => (
+          <Item key={s.name} left={s.years}>
+            <p className="name">
+              <a href={s.href}>{s.name}</a>
+            </p>
+            <p className="role">{s.degree}</p>
+          </Item>
+        ))}
+      </Section>
+
+      <Section title="Projects">
+        {projects.slice(0, PROJECTS_SHOWN).map((p, i) => (
+          <ProjectItem key={p.name} p={p} n={i + 1} />
+        ))}
+        {hidden.length > 0 && (
+          <details>
+            <summary>[ show {hidden.length} more ]</summary>
+            {hidden.map((p, i) => (
+              <ProjectItem key={p.name} p={p} n={PROJECTS_SHOWN + i + 1} />
+            ))}
+          </details>
+        )}
+      </Section>
+
+      <Section title="Elsewhere">
+        <div className="links">
+          {elsewhere.map((l) => (
+            <a key={l.name} href={l.href}>
+              {l.name}
+            </a>
+          ))}
+        </div>
+      </Section>
     </main>
   );
 }
