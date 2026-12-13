@@ -45,10 +45,10 @@ export default function App() {
     <main>
       <header>
         <h1>Diego Rafael</h1>
-        <p className="title">Full Stack Engineer</p>
+        <p className="title">Full Stack Engineer <span className="where"><span className="sep">· </span>San Francisco, East Bay native</span></p>
         <p className="intro">
           Early engineer (#4) at <a href={RETAILREADY_URL}>RetailReady</a> <YC />. I build supply chain compliance
-          software for brands that ship to big retailers. San Francisco.
+          software for brands that ship to big retailers.
         </p>
       </header>
 
