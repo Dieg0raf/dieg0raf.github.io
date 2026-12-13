@@ -1,60 +1,81 @@
-export type Row = {
+export type Job = {
+  company: string;
+  href: string;
+  yc?: boolean; // show the "YC W24" tag
+  role: string;
+  years: string;
+  note: string;
+};
+
+export type School = {
   name: string;
   href: string;
-  suffix?: string; // plain text after the link, e.g. ", B.S. Computer Science"
-  right: string;
+  degree: string;
+  years: string;
+};
+
+export type Project = {
+  name: string;
+  href: string;
+  tech: string;
   note?: string;
 };
 
-export const work: Row[] = [
+export type Link = { name: string; href: string };
+
+export const experience: Job[] = [
   {
-    name: "RetailReady (YC W24)",
+    company: "RetailReady",
     href: "#",
-    right: "2025–now",
-    note: "Full Stack Engineer. Work across our supply chain platform for brands shipping to retailers, from fulfillment to retailer EDI integrations.",
+    yc: true,
+    role: "Full Stack Engineer",
+    years: "2025–now",
+    note: "Work across our supply chain platform for brands shipping to retailers, from fulfillment to retailer EDI integrations.",
   },
   {
-    name: "Trinchero Family Estates",
+    company: "Trinchero Family Estates",
     href: "#",
-    right: "2024–2025",
-    note: "Full Stack Engineer. Built and ran 60+ winery websites on AWS, including stores serving 330k+ users.",
+    role: "Full Stack Engineer",
+    years: "2024–2025",
+    note: "Built and ran 60+ winery websites on AWS, including stores serving 330k+ users.",
   },
   {
-    name: "ASUCD Pantry",
+    company: "ASUCD Pantry",
     href: "#",
-    right: "2023–2024",
-    note: "Full Stack Engineer. Built a React/Django ordering platform used by 1,600+ students.",
+    role: "Full Stack Engineer",
+    years: "2023–2024",
+    note: "Built a React/Django ordering platform used by 1,600+ students.",
   },
 ];
 
-export const education: Row[] = [
-  { name: "UC Davis", href: "#", suffix: ", B.S. Computer Science", right: "2023–2025" },
-  { name: "Diablo Valley College", href: "#", suffix: ", A.S. Computer Science", right: "2021–2023" },
+export const education: School[] = [
+  { name: "UC Davis", href: "#", degree: "B.S. Computer Science", years: "2023–2025" },
+  { name: "Diablo Valley College", href: "#", degree: "A.S. Computer Science", years: "2021–2023" },
 ];
 
-// First PROJECTS_SHOWN are visible; the rest sit behind "[ show N more ]".
-export const PROJECTS_SHOWN = 5;
+// The first PROJECTS_SHOWN are visible; the rest sit behind "[ show N more ]".
+export const PROJECTS_SHOWN = 3;
 
-export const projects: Row[] = [
-  { name: "Distributed File System", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/tree/main/projects/project_4/gunrock_web", right: "C++", note: "File server with its own Unix-style file system that survives crashes." },
-  { name: "CaMooRa", href: "https://camoora.io", right: "Next.js, tRPC", note: "Books photographers for UC Davis students and campus events." },
-  { name: "Custom Web Server", href: "https://github.com/Dieg0raf/web_server", right: "C++" },
-  { name: "Gravity Forms Social Action", href: "https://github.com/Dieg0raf/Custom-Action-Plugin", right: "PHP" },
-  { name: "ContractorHub", href: "https://github.com/Dieg0raf/painting-saas", right: "Next.js, Flask" },
-  { name: "ASN Validator", href: "https://github.com/Dieg0raf/asn-validator", right: "FastAPI, React", note: "Checks advance ship notices against Dick's Sporting Goods' supply chain rules." },
-  { name: "Post Processing Pipeline", href: "https://github.com/Dieg0raf/Social-Media-Post-Processing-Pipeline", right: "Java, Spring" },
-  { name: "Redis Persistence Framework", href: "https://github.com/Dieg0raf/Redis-Persistence-Framework", right: "Java" },
-  { name: "L-Store Database", href: "https://github.com/Dieg0raf/LStore_Database", right: "Python" },
-  { name: "Wish Shell", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/blob/main/projects/project_2/wish.cpp", right: "C++" },
-  { name: "Unix Utilities", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/tree/main/projects/project_1", right: "C++" },
-  { name: "TCP Congestion Control", href: "https://github.com/Dieg0raf/TCP-Congestion-Control-Implementation", right: "Python" },
-  { name: "Rivas Pro Painting", href: "https://rivas-pro-painting.com", right: "Next.js, Django" },
-  { name: "Calorie Tracker", href: "https://github.com/Dieg0raf/Calorie-Tracker", right: "Django" },
-  { name: "Cache Simulator", href: "https://github.com/Dieg0raf/Cache-Implementation", right: "Logisim" },
+export const projects: Project[] = [
+  { name: "Distributed File System", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/tree/main/projects/project_4/gunrock_web", tech: "C++", note: "File server with its own Unix-style file system that survives crashes." },
+  { name: "CaMooRa", href: "https://camoora.io", tech: "Next.js, tRPC", note: "Books photographers for UC Davis students and campus events." },
+  { name: "Custom Web Server", href: "https://github.com/Dieg0raf/web_server", tech: "C++" },
+  { name: "Gravity Forms Social Action", href: "https://github.com/Dieg0raf/Custom-Action-Plugin", tech: "PHP" },
+  { name: "ContractorHub", href: "https://github.com/Dieg0raf/painting-saas", tech: "Next.js, Flask" },
+  { name: "ASN Validator", href: "https://github.com/Dieg0raf/asn-validator", tech: "FastAPI, React", note: "Checks advance ship notices against Dick's Sporting Goods' supply chain rules." },
+  { name: "Post Processing Pipeline", href: "https://github.com/Dieg0raf/Social-Media-Post-Processing-Pipeline", tech: "Java, Spring" },
+  { name: "Redis Persistence Framework", href: "https://github.com/Dieg0raf/Redis-Persistence-Framework", tech: "Java" },
+  { name: "L-Store Database", href: "https://github.com/Dieg0raf/LStore_Database", tech: "Python" },
+  { name: "Wish Shell", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/blob/main/projects/project_2/wish.cpp", tech: "C++" },
+  { name: "Unix Utilities", href: "https://github.com/Dieg0raf/ECS150-2025-Winter/tree/main/projects/project_1", tech: "C++" },
+  { name: "TCP Congestion Control", href: "https://github.com/Dieg0raf/TCP-Congestion-Control-Implementation", tech: "Python" },
+  { name: "Rivas Pro Painting", href: "https://rivas-pro-painting.com", tech: "Next.js, Django" },
+  { name: "Calorie Tracker", href: "https://github.com/Dieg0raf/Calorie-Tracker", tech: "Django" },
+  { name: "Cache Simulator", href: "https://github.com/Dieg0raf/Cache-Implementation", tech: "Logisim" },
 ];
 
-export const elsewhere: Row[] = [
-  { name: "GitHub", href: "https://github.com/dieg0raf", right: "dieg0raf" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/diego-rafael-8668b02b1/", right: "→" },
-  { name: "Email", href: "mailto:rafael2002diego@gmail.com", right: "→" },
+export const elsewhere: Link[] = [
+  { name: "GitHub", href: "https://github.com/dieg0raf" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/diego-rafael-8668b02b1/" },
+  { name: "Email", href: "mailto:rafael2002diego@gmail.com" },
 ];
