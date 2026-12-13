@@ -18,6 +18,7 @@
 }
 
 .title { margin-top: 6px; color: #111; }
+.where { color: #92928c; }
 .intro { margin-top: 18px; color: #55554f; max-width: 54ch; }
 
 .yc { display: inline-block; font-size: 11px; line-height: 1; font-weight: 500; color: #e8590c; border: 1px solid #f3b089; background: #fff6f0; border-radius: 3px; padding: 3px 5px 2px; vertical-align: 1px; margin-left: 2px; white-space: nowrap; text-decoration: none; }
@@ -33,6 +34,8 @@
 .links { display: flex; flex-wrap: wrap; gap: 28px; }
 
 @media (max-width: 560px) {
+  .where { display: block; }
+  .where .sep { display: none; }
   main { padding: 56px 18px 72px; }
   .item { grid-template-columns: 1fr; gap: 2px; }
   .left { font-size: 12px; }
