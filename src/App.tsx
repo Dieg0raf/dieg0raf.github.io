@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import Stars from "./Stars";
 import { experience, education, projects, elsewhere, PROJECTS_SHOWN, RETAILREADY_URL, YC_URL, type Project } from "./data";
 
 function YC() {
@@ -40,9 +41,11 @@ function ProjectItem({ p, n }: { p: Project; n: number }) {
 }
 
 export default function App() {
-  const hidden = projects.slice(PROJECTS_SHOWN);
+  const [showAll, setShowAll] = useState(false);
+  const hidden = projects.length - PROJECTS_SHOWN;
   return (
     <main>
+      <Stars />
       <header>
         <h1>Diego Rafael</h1>
         <p className="title">Full Stack Engineer <span className="where"><span className="sep">· </span>San Francisco, East Bay native</span></p>
@@ -77,16 +80,13 @@ export default function App() {
       </Section>
 
       <Section title="Projects">
-        {projects.slice(0, PROJECTS_SHOWN).map((p, i) => (
+        {(showAll ? projects : projects.slice(0, PROJECTS_SHOWN)).map((p, i) => (
           <ProjectItem key={p.name} p={p} n={i + 1} />
         ))}
-        {hidden.length > 0 && (
-          <details>
-            <summary>[ show {hidden.length} more ]</summary>
-            {hidden.map((p, i) => (
-              <ProjectItem key={p.name} p={p} n={PROJECTS_SHOWN + i + 1} />
-            ))}
-          </details>
+        {hidden > 0 && (
+          <button className="more" onClick={() => setShowAll(!showAll)} aria-expanded={showAll}>
+            {showAll ? "[ – ] show less" : `[ + ] show ${hidden} more`}
+          </button>
         )}
       </Section>
 
