@@ -59,14 +59,16 @@ export default function App() {
         <>
           <header>
             <h1>Diego Rafael</h1>
-            <p className="title">Full Stack Engineer</p>
-            <div className="route" aria-label="East Bay to San Francisco">
-              <span>East Bay</span>
-              <span className="track" aria-hidden="true">
-                <span className="pkg" />
+            <p className="title">
+              Full Stack Engineer{" "}
+              <span className="route" aria-label="East Bay to San Francisco">
+                <span className="sep">· </span>East Bay
+                <span className="track" aria-hidden="true">
+                  <span className="pkg" />
+                </span>
+                SF
               </span>
-              <span>San Francisco</span>
-            </div>
+            </p>
             <p className="intro">
               Early engineer (#4) at <a href={RETAILREADY_URL}>RetailReady</a> <YC />. I build supply chain compliance
               software for brands that ship to big retailers.
