@@ -44,13 +44,9 @@ function ProjectItem({ p, n }: { p: Project; n: number }) {
 export default function App() {
   const [showAll, setShowAll] = useState(false);
   const hidden = projects.length - PROJECTS_SHOWN;
-  // "[ view as EDI ]" swaps the page for an X12 856 ship notice. #edi in the URL opens it directly.
-  const [edi, setEdi] = useState(() => window.location.hash === "#edi");
-  const toggleEdi = () => {
-    const next = !edi;
-    setEdi(next);
-    history.replaceState(null, "", next ? "#edi" : window.location.pathname);
-  };
+  // "[ view as EDI ]" swaps the page for an X12 856 ship notice. Always opens in the normal view.
+  const [edi, setEdi] = useState(false);
+  const toggleEdi = () => setEdi(!edi);
   return (
     <main>
       <Stars />
@@ -63,7 +59,14 @@ export default function App() {
         <>
           <header>
             <h1>Diego Rafael</h1>
-            <p className="title">Full Stack Engineer <span className="where"><span className="sep">· </span>San Francisco, East Bay native</span></p>
+            <p className="title">Full Stack Engineer</p>
+            <div className="route" aria-label="East Bay to San Francisco">
+              <span>East Bay</span>
+              <span className="track" aria-hidden="true">
+                <span className="pkg" />
+              </span>
+              <span>San Francisco</span>
+            </div>
             <p className="intro">
               Early engineer (#4) at <a href={RETAILREADY_URL}>RetailReady</a> <YC />. I build supply chain compliance
               software for brands that ship to big retailers.
@@ -116,17 +119,6 @@ export default function App() {
           </Section>
         </>
       )}
-
-      <footer className="ship" aria-label="Shipped from the East Bay to San Francisco">
-        <p className="ship-label">SHIP FROM → SHIP TO</p>
-        <div className="route" aria-hidden="true">
-          <span>East Bay</span>
-          <span className="track">
-            <span className="pkg" />
-          </span>
-          <span>SF</span>
-        </div>
-      </footer>
     </main>
   );
 }
