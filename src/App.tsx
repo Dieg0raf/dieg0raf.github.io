@@ -47,7 +47,7 @@ export default function App() {
         <h1>Diego Rafael</h1>
         <p className="title">Full Stack Engineer</p>
         <p className="intro">
-          Currently at <a href={RETAILREADY_URL}>RetailReady</a> <YC />, where I was the 4th engineer. I build supply chain compliance
+          Early engineer (#4) at <a href={RETAILREADY_URL}>RetailReady</a> <YC />. I build supply chain compliance
           software for brands that ship to big retailers. San Francisco.
         </p>
       </header>
