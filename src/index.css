@@ -45,11 +45,9 @@
 /* "[ view as EDI ]" */
 .edi-toggle { position: absolute; top: 100px; right: 24px; font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: #92928c; }
 .edi-toggle:hover { color: #111; }
-.edi { margin: 0; padding-top: 32px; font: inherit; font-size: 12px; line-height: 1.8; color: #55554f; white-space: pre-wrap; word-break: break-word; animation: edi-in 0.3s ease; }
+.edi { margin: 0; padding-top: 32px; font: inherit; font-size: 12px; line-height: 1.8; color: #55554f; white-space: pre-wrap; word-break: break-word; }
 .edi .seg { color: #111; font-weight: 500; }
 .edi .sep { color: #e8590c; }
-@keyframes edi-in { from { opacity: 0; transform: translateY(3px); } }
-@media (prefers-reduced-motion: reduce) { .edi { animation: none; } }
 
 .stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 
