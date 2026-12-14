@@ -66,7 +66,7 @@ export default function App() {
                 <span className="track" aria-hidden="true">
                   <span className="pkg" />
                 </span>
-                SF
+                San Francisco
               </span>
             </p>
             <p className="intro">
