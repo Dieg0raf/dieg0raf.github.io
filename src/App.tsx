@@ -61,12 +61,12 @@ export default function App() {
             <h1>Diego Rafael</h1>
             <p className="title">
               Full Stack Engineer{" "}
-              <span className="route" aria-label="East Bay to San Francisco">
-                <span className="sep">· </span>East Bay
+              <span className="route" aria-label="Antioch, California to San Francisco, California">
+                <span className="sep">· </span>Antioch, CA
                 <span className="track" aria-hidden="true">
                   <span className="pkg" />
                 </span>
-                San Francisco
+                San Francisco, CA
               </span>
             </p>
             <p className="intro">
