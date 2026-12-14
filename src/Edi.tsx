@@ -27,7 +27,7 @@ function segments(now: Date): Seg[] {
     ["HL", "1", "", "S"],
     ["N1", "SF", "DIEGO RAFAEL"],
     ["N4", "SAN FRANCISCO", "CA"],
-    ["REF", "ZZ", "EAST BAY NATIVE"],
+    ["REF", "ZZ", "HOMETOWN: ANTIOCH, CA"],
     ["REF", "JB", "FULL STACK ENGINEER"],
     ["MSG", "EARLY ENGINEER (#4) AT RETAILREADY (YC W24). I BUILD SUPPLY CHAIN COMPLIANCE SOFTWARE FOR BRANDS THAT SHIP TO BIG RETAILERS."],
   ];
