@@ -21,7 +21,8 @@ export type Project = {
   note?: string;
 };
 
-export type Link = { name: string; href: string };
+// peek: which hover card the link shows (see Elsewhere.tsx).
+export type Link = { name: string; href: string; peek: "resume" | "github" | "linkedin" | "email" };
 
 export const RETAILREADY_URL = "https://www.retailreadyai.com/";
 export const YC_URL = "https://www.ycombinator.com/companies/retailready";
@@ -80,7 +81,8 @@ export const projects: Project[] = [
 ];
 
 export const elsewhere: Link[] = [
-  { name: "GitHub", href: "https://github.com/dieg0raf" },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/diego-rafael-8668b02b1/" },
-  { name: "Email", href: "mailto:rafael2002diego@gmail.com" },
+  { name: "Resume (PDF)", href: "/resume.pdf", peek: "resume" },
+  { name: "GitHub", href: "https://github.com/dieg0raf", peek: "github" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/diego-rafael-8668b02b1/", peek: "linkedin" },
+  { name: "Email", href: "mailto:rafael2002diego@gmail.com", peek: "email" },
 ];

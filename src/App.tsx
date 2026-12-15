@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import Stars from "./Stars";
 import Edi from "./Edi";
+import Elsewhere from "./Elsewhere";
 import { decode } from "./decode";
-import { experience, education, projects, elsewhere, PROJECTS_SHOWN, RETAILREADY_URL, YC_URL, type Project } from "./data";
+import { experience, education, projects, PROJECTS_SHOWN, RETAILREADY_URL, YC_URL, type Project } from "./data";
 
 function YC() {
   return (
@@ -128,13 +129,7 @@ export default function App() {
             </Section>
 
             <Section title="Elsewhere">
-              <div className="links">
-                {elsewhere.map((l) => (
-                  <a key={l.name} href={l.href}>
-                    {l.name}
-                  </a>
-                ))}
-              </div>
+              <Elsewhere />
             </Section>
           </>
         )}
