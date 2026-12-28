@@ -1,4 +1,5 @@
 import contextEngineering from "./covers/context-engineering.jpg";
+import philosophyOfSoftwareDesign from "./covers/philosophy-of-software-design.jpg";
 
 // Everything on the /readings bookshelf, newest first. The first one is open when the page loads.
 // To add one, put it at the top. Its size and colour on the shelf are worked out for you.
@@ -15,6 +16,16 @@ export type Read = {
 };
 
 export const reads: Read[] = [
+  {
+    title: "A Philosophy of Software Design",
+    by: "John Ousterhout",
+    short: "Ousterhout",
+    year: 2018,
+    kind: "book",
+    finished: null,
+    href: "https://web.stanford.edu/~ouster/cgi-bin/aposd.php",
+    art: philosophyOfSoftwareDesign,
+  },
   {
     title: "Architecture Decision Record",
     by: "Martin Fowler",
