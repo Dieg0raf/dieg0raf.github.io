@@ -13,6 +13,15 @@ export type Read = {
 
 export const reads: Read[] = [
   {
+    title: "Architecture Decision Record",
+    by: "Martin Fowler",
+    year: 2026,
+    kind: "article",
+    finished: "2026-12",
+    note: "Leaving a trace when you touch existing architecture helps you know why decisions were made along the way, and helps you get feedback from your team. Keep it short, and if it grows, link to another file. If a decision changes, supersede it with a new one instead of editing it directly.",
+    href: "https://www.martinfowler.com/bliki/ArchitectureDecisionRecord.html",
+  },
+  {
     title: "Effective context engineering for AI agents",
     by: "Anthropic",
     year: 2025,
