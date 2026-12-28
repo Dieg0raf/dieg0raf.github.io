@@ -1,46 +1,14 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import Stars from "../Stars";
+import Cover from "./Cover";
 import { reads, type Read } from "./data";
+import { colour, isBook, spineSize } from "./spine";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const when = (d: string | null) => (d ? `${MONTHS[+d.slice(5) - 1]} ${d.slice(0, 4)}` : "Reading now");
-const isBook = (r: Read) => r.kind === "book";
+const when = (d: string | null) => (d ? `${MONTHS[+d.slice(5, 7) - 1]} ${+d.slice(8)}, ${d.slice(0, 4)}` : "Reading now");
 
-// ---- How a spine looks. Size comes from the title, so it never changes between visits ----
 const GAP = 3;
-const COLOURS = [["#1d1d1b", "#fff"], ["#c99a63", "#2b1b06"], ["#dcdcd5", "#1d1d1b"], ["#4d5a55", "#fff"], ["#e8590c", "#160700"], ["#2e3d49", "#fff"], ["#b3b2a6", "#1d1d1b"], ["#84401f", "#fff"]];
 const TOUCH = window.matchMedia("(pointer: coarse)").matches;
-const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-
-// Counted from the oldest book, so adding a new one never recolours the others
-const books = reads.filter(isBook).reverse();
-function colour(r: Read) {
-  const i = books.indexOf(r);
-  const [background, color] = COLOURS[(i + Math.floor(i / COLOURS.length) * 3) % COLOURS.length];
-  return { background, color };
-}
-
-// `roomy` is for phones and tablets: wide enough to tap with a thumb, with bigger text on the articles
-function spineSize(r: Read, roomy: boolean) {
-  const h = hash(r.title);
-  const book = isBook(r);
-  const letter = book ? 7.9 : roomy ? 7.4 : 6.8;
-  const by = book ? (r.short ?? r.by).length * 6.7 + 12 : 0;
-  let title = r.title;
-  let w = book ? 30 + (h % 5) * 5 : 25;
-  let need = title.length * letter + 30 + by;
-  // Long title: put it on two lines and make the spine thicker
-  if (need > 326) {
-    const mid = title.length / 2;
-    const spaces = [...title].flatMap((c, i) => (c === " " ? [i] : []));
-    const cut = spaces.sort((x, y) => Math.abs(x - mid) - Math.abs(y - mid))[0];
-    title = title.slice(0, cut) + "\n" + title.slice(cut + 1);
-    need = Math.max(cut, title.length - cut) * letter + 30 + by;
-    w = Math.max(w, book ? 46 : roomy ? 42 : 36);
-  }
-  if (roomy) w = Math.max(w, 34);
-  return { title, w, h: Math.min(326, Math.max(need, (book ? 236 : 222) + ((h >> 4) % 6) * 14)) };
-}
 
 // Fill each shelf from left to right, then start the next one. If only a little would spill over, slim everything
 // by up to 10% to avoid it. Then even the shelves out, so the last one is never left with a single book.
@@ -83,10 +51,11 @@ function useShelfWidth() {
   return [ref, width] as const;
 }
 
-function Details({ r }: { r: Read }) {
+function Details({ r, spine, roomy }: { r: Read; spine: HTMLElement | null; roomy: boolean }) {
   return (
     <div className="open-read" aria-live="polite">
-      <div>
+      <Cover key={r.title} r={r} spine={spine} roomy={roomy} />
+      <div className="open-text">
         <p className="open-title">{r.href ? <a href={r.href}>{r.title}</a> : r.title}</p>
         {r.note && <p className="note">{r.note}</p>}
       </div>
@@ -104,6 +73,7 @@ function Details({ r }: { r: Read }) {
 
 export default function Readings() {
   const [open, setOpen] = useState(reads[0]);
+  const [spine, setSpine] = useState<HTMLElement | null>(null); // the spine you clicked, so its cover can start from there
   const [ref, width] = useShelfWidth();
   const { rows, slim, roomy } = toRows(reads, width);
   const lastRow = rows[rows.length - 1].reduce((sum, r) => sum + spineSize(r, roomy).w * slim + GAP, 0);
@@ -112,6 +82,7 @@ export default function Readings() {
   const clicked = useRef<{ el: HTMLElement; top: number } | null>(null);
   const pick = (r: Read) => (e: MouseEvent<HTMLElement>) => {
     clicked.current = { el: e.currentTarget, top: e.currentTarget.getBoundingClientRect().top };
+    setSpine(e.currentTarget);
     setOpen(r);
   };
   useLayoutEffect(() => {
@@ -151,7 +122,7 @@ export default function Readings() {
               </div>
               {n === rows.length - 1 && width - lastRow > 110 && <span className="carton" aria-hidden="true" />}
             </div>
-            {row.includes(open) && <Details r={open} />}
+            {row.includes(open) && <Details r={open} spine={spine} roomy={roomy} />}
           </div>
         ))}
       </div>
