@@ -9,6 +9,7 @@ const isBook = (r: Read) => r.kind === "book";
 // ---- How a spine looks. Size comes from the title, so it never changes between visits ----
 const GAP = 3;
 const COLOURS = [["#1d1d1b", "#fff"], ["#c99a63", "#2b1b06"], ["#dcdcd5", "#1d1d1b"], ["#4d5a55", "#fff"], ["#e8590c", "#160700"], ["#2e3d49", "#fff"], ["#b3b2a6", "#1d1d1b"], ["#84401f", "#fff"]];
+const TOUCH = window.matchMedia("(pointer: coarse)").matches;
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 
 // Counted from the oldest book, so adding a new one never recolours the others
@@ -19,10 +20,11 @@ function colour(r: Read) {
   return { background, color };
 }
 
-function spineSize(r: Read) {
+// `roomy` is for phones and tablets: wide enough to tap with a thumb, with bigger text on the articles
+function spineSize(r: Read, roomy: boolean) {
   const h = hash(r.title);
   const book = isBook(r);
-  const letter = book ? 7.9 : 6.8;
+  const letter = book ? 7.9 : roomy ? 7.4 : 6.8;
   const by = book ? (r.short ?? r.by).length * 6.7 + 12 : 0;
   let title = r.title;
   let w = book ? 30 + (h % 5) * 5 : 25;
@@ -34,16 +36,17 @@ function spineSize(r: Read) {
     const cut = spaces.sort((x, y) => Math.abs(x - mid) - Math.abs(y - mid))[0];
     title = title.slice(0, cut) + "\n" + title.slice(cut + 1);
     need = Math.max(cut, title.length - cut) * letter + 30 + by;
-    w = Math.max(w, book ? 46 : 36);
+    w = Math.max(w, book ? 46 : roomy ? 42 : 36);
   }
+  if (roomy) w = Math.max(w, 34);
   return { title, w, h: Math.min(326, Math.max(need, (book ? 236 : 222) + ((h >> 4) % 6) * 14)) };
 }
 
 // Fill each shelf from left to right, then start the next one. If only a little would spill over, slim everything
 // by up to 10% to avoid it. Then even the shelves out, so the last one is never left with a single book.
 function toRows(items: Read[], width: number) {
-  const phone = width < 480 ? 0.84 : 1;
-  const widths = items.map((r) => spineSize(r).w * phone);
+  const roomy = TOUCH || width < 480;
+  const widths = items.map((r) => spineSize(r, roomy).w);
   const fill = (limit: number, slim: number) => {
     const rows: Read[][] = [[]];
     let used = 0;
@@ -63,7 +66,7 @@ function toRows(items: Read[], width: number) {
   const count = slim === 1 ? normal.length : fill(width, slim).length;
   let limit = width;
   while (limit > 60 && fill(limit - 6, slim).length === count) limit -= 6;
-  return { rows: fill(limit, slim), scale: phone * slim };
+  return { rows: fill(limit, slim), slim, roomy };
 }
 
 function useShelfWidth() {
@@ -102,8 +105,8 @@ function Details({ r }: { r: Read }) {
 export default function Readings() {
   const [open, setOpen] = useState(reads[0]);
   const [ref, width] = useShelfWidth();
-  const { rows, scale } = toRows(reads, width);
-  const lastRow = rows[rows.length - 1].reduce((sum, r) => sum + spineSize(r).w * scale + GAP, 0);
+  const { rows, slim, roomy } = toRows(reads, width);
+  const lastRow = rows[rows.length - 1].reduce((sum, r) => sum + spineSize(r, roomy).w * slim + GAP, 0);
 
   // The details open under the shelf you clicked. Keep the clicked spine still while the page moves around it.
   const clicked = useRef<{ el: HTMLElement; top: number } | null>(null);
@@ -128,18 +131,20 @@ export default function Readings() {
         <p className="intro">Books and articles that changed how I build things. Pick one to see what stuck.</p>
       </header>
 
-      <div ref={ref}>
+      <div ref={ref} className={roomy ? "roomy" : undefined}>
         {rows.map((row, n) => (
           <div key={n} className="bay">
             <div className="case">
               <div className="shelf">
                 {row.map((r) => {
-                  const s = spineSize(r);
-                  const size = { "--w": s.w * scale, "--h": `${s.h}px` } as CSSProperties;
+                  const s = spineSize(r, roomy);
+                  const size = { "--w": s.w * slim, "--h": `${s.h}px` } as CSSProperties;
                   return (
                     <button key={r.title} className={isBook(r) ? "spine" : "spine thin"} aria-pressed={open === r} onClick={pick(r)} style={isBook(r) ? { ...size, ...colour(r) } : size}>
-                      <span className="spine-title">{s.title}</span>
-                      {isBook(r) && <span className="spine-by">{r.short ?? r.by}</span>}
+                      <span className="spine-text">
+                        <span className="spine-title">{s.title}</span>
+                        {isBook(r) && <span className="spine-by">{r.short ?? r.by}</span>}
+                      </span>
                     </button>
                   );
                 })}
